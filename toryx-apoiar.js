@@ -90,5 +90,6 @@
     document.getElementById("tx-btn-pix").onclick = () => gerarPix(document.getElementById("tx-custom-val").value);
     document.getElementById("tx-btn-card").onclick = pagarCartao;
   }
-  window.addEventListener("DOMContentLoaded", criarModalMercadoPago);
+  if (document.readyState === "loading") { window.addEventListener("DOMContentLoaded", criarModalMercadoPago); } else { criarModalMercadoPago(); }
 })();
+
