@@ -1,3 +1,15 @@
+window.mudarStatusCurriculo = function(id, status) {
+  let lista = JSON.parse(localStorage.getItem("toryx_inscritos_empresa") || "[]");
+  if (status === "RECUSADO") {
+    lista = lista.filter(function(x) { return String(x.id) !== String(id); });
+  } else {
+    const idx = lista.findIndex(function(x) { return String(x.id) === String(id); });
+    if (idx >= 0) lista[idx].status = status;
+  }
+  localStorage.setItem("toryx_inscritos_empresa", JSON.stringify(lista));
+  const s = JSON.parse(localStorage.getItem("toryx_sessao_emp") || "null");
+  if (s && window.abrirPainelEmpresa) window.abrirPainelEmpresa(s);
+};
 (function(){
   function comprimirFoto(file, cb) {
     const reader = new FileReader();
