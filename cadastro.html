@@ -109,5 +109,85 @@
         lista.map(i => `<div style="padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px;"><b>${i.nome}</b> — <span style="color:#7e22ce;font-weight:700;">${i.area}</span><br>Contato: <b>${i.contato}</b> | ${i.email} | ${i.data}<br><i>${i.bio || ""}</i></div>`).join(""));
     };
   </script>
+<!-- LOGIN_INDIVIDUAL_CEO_GERENTE -->
+<div id="modal-login-empresa" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;max-width:380px;width:100%;border-radius:22px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.25);position:relative;">
+    <button id="fechar-login-emp" style="position:absolute;top:14px;right:14px;border:none;background:#f1f5f9;width:30px;height:30px;border-radius:99px;cursor:pointer;font-weight:bold;">✕</button>
+    <h3 style="margin:0 0 6px 0;color:#1e1b4b;">👤 Entrar na Conta Toryx Labs</h3>
+    <p style="margin:0 0 14px 0;font-size:13px;color:#475569;">Acesse seu perfil oficial de <b>CEO</b>, <b>Gerente</b> ou <b>Colaborador</b>:</p>
+    <input id="login-emp-email" type="email" placeholder="Seu e-mail cadastrado" style="margin-bottom:10px;">
+    <input id="login-emp-senha" type="password" placeholder="Sua senha" style="margin-bottom:12px;">
+    <button id="btn-confirmar-login-emp" style="width:100%;padding:12px;border:none;border-radius:12px;background:#7e22ce;color:#fff;font-weight:700;cursor:pointer;">Entrar no Meu Cargo</button>
+    <div id="login-emp-erro" style="margin-top:10px;font-size:12.5px;color:#dc2626;text-align:center;"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const CONTAS_OFICIAIS = {
+    "inaciocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", cor: "#eab308", senha: "toryx2026" },
+    "marcosantoniocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho (CEO)", cargo: "👑 CEO & Fundador", cor: "#eab308", senha: "toryx2026" },
+    "gerencia@toryxlabs.com": { nome: "Gerência Geral", cargo: "💼 Gerente Oficial", cor: "#38bdf8", senha: "gerente2026" }
+  };
+
+  const topbar = document.querySelector(".topbar");
+  if (topbar && !document.getElementById("btn-conta-empresa")) {
+    const btnConta = document.createElement("button");
+    btnConta.id = "btn-conta-empresa";
+    btnConta.style.cssText = "background:#1e1b4b;color:#fde047;border:1px solid #eab308;padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;";
+    btnConta.textContent = "👤 Entrar na Minha Conta";
+    topbar.appendChild(btnConta);
+
+    const modal = document.getElementById("modal-login-empresa");
+    btnConta.onclick = () => { modal.style.display = "flex"; };
+    document.getElementById("fechar-login-emp").onclick = () => { modal.style.display = "none"; };
+
+    function renderCrachaLogado(user) {
+      btnConta.innerHTML = `${user.cargo} • ${user.nome.split(" ")[0]}`;
+      const painel = document.getElementById("painel-gerencia");
+      const lista = JSON.parse(localStorage.getItem("toryx_inscritos_empresa") || "[]");
+      if (painel) {
+        painel.style.display = "block";
+        painel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">📋 Painel Oficial (${user.cargo}) — ${lista.length} Inscritos</h3>
+          <button onclick="localStorage.removeItem('toryx_sessao_emp');location.reload();" style="background:#fee2e2;color:#b91c1c;border:none;padding:5px 10px;border-radius:8px;font-size:11px;cursor:pointer;">Sair</button>
+        </div>` + (lista.length === 0 ? "<p style='color:#64748b;'>Nenhum cadastro recebido ainda.</p>" :
+          lista.map(i => `<div style="padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px;"><b>${i.nome}</b> — <span style="color:#7e22ce;font-weight:700;">${i.area}</span><br>Contato: <b>${i.contato}</b> | ${i.email} | ${i.data}<br><i>${i.bio || ""}</i></div>`).join(""));
+      }
+    }
+
+    const sessaoSalva = localStorage.getItem("toryx_sessao_emp");
+    if (sessaoSalva) {
+      try { renderCrachaLogado(JSON.parse(sessaoSalva)); } catch(e) {}
+    }
+
+    document.getElementById("btn-confirmar-login-emp").onclick = () => {
+      const email = document.getElementById("login-emp-email").value.toLowerCase().trim();
+      const senha = document.getElementById("login-emp-senha").value.trim();
+      const erro = document.getElementById("login-emp-erro");
+
+      if (CONTAS_OFICIAIS[email] && CONTAS_OFICIAIS[email].senha === senha) {
+        localStorage.setItem("toryx_sessao_emp", JSON.stringify(CONTAS_OFICIAIS[email]));
+        modal.style.display = "none";
+        renderCrachaLogado(CONTAS_OFICIAIS[email]);
+        return;
+      }
+
+      const inscritos = JSON.parse(localStorage.getItem("toryx_inscritos_empresa") || "[]");
+      const colab = inscritos.find(c => c.email.toLowerCase() === email);
+      if (colab) {
+        const perfilColab = { nome: colab.nome, cargo: "🤝 " + colab.area, cor: "#a855f7" };
+        localStorage.setItem("toryx_sessao_emp", JSON.stringify(perfilColab));
+        modal.style.display = "none";
+        btnConta.innerHTML = `${perfilColab.cargo} • ${perfilColab.nome.split(" ")[0]}`;
+        alert("Bem-vindo à Toryx Labs, " + colab.nome + "! Seu cargo ativo é: " + colab.area);
+        return;
+      }
+
+      erro.textContent = "E-mail ou senha não encontrados. Verifique os dados.";
+    };
+  }
+})();
+</script>
 </body>
 </html>
