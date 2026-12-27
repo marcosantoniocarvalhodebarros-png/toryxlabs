@@ -44,7 +44,7 @@
         <div style="font-size:11px;font-weight:700;color:#fde047;">DIRETORIA EXECUTIVA • TORYX LABS</div>
         <div style="font-size:19px;font-weight:800;">Inácio Carvalho de Barros</div>
         <div style="font-size:13px;color:#e9d5ff;margin-bottom:8px;">Fundador & CEO • Coordenação Geral ao lado da Gerência</div>
-        <label style="display:inline-block;background:rgba(250,204,21,0.2);border:1px solid #facc15;color:#fde047;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;">
+        <label id="label-foto-ceo-secreto" style="display:none;background:rgba(250,204,21,0.2);border:1px solid #facc15;color:#fde047;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;">
           📷 Colocar Minha Foto no Crachá
           <input id="input-foto-ceo" type="file" accept="image/*" style="display:none;">
         </label>
@@ -122,8 +122,13 @@
     }
 
     // Foto oficial do CEO no cracha
-    const fotoCeoSalva = localStorage.getItem("toryx_foto_ceo");
-    if (fotoCeoSalva) document.getElementById("ceo-foto-img").src = fotoCeoSalva;
+    const sessaoAtual = JSON.parse(localStorage.getItem("toryx_sessao_emp") || "null");
+if (sessaoAtual && sessaoAtual.nivel === "CEO") {
+  const lbl = document.getElementById("label-foto-ceo-secreto");
+  if (lbl) lbl.style.display = "inline-block";
+  const fotoCeoSalva = localStorage.getItem("toryx_foto_ceo");
+  if (fotoCeoSalva) document.getElementById("ceo-foto-img").src = fotoCeoSalva;
+}
 
     document.getElementById("input-foto-ceo").onchange = (e) => {
       const f = e.target.files[0];
@@ -192,6 +197,10 @@
     document.getElementById("fechar-login-emp").onclick = () => { modal.style.display = "none"; };
 
     window.abrirPainelEmpresa = function(user) {
+      const lblCeo = document.getElementById("label-foto-ceo-secreto");
+      if (lblCeo) lblCeo.style.display = (user.nivel === "CEO") ? "inline-block" : "none";
+      const imgTopoCeo = document.getElementById("ceo-foto-img");
+      if (imgTopoCeo) imgTopoCeo.src = (user.nivel === "CEO") ? (localStorage.getItem("toryx_foto_ceo") || "./Logo-Toryx.png") : "./Logo-Toryx.png";
       const fotoPerfil = (user.nivel === "CEO") ? (localStorage.getItem("toryx_foto_ceo") || "./Logo-Toryx.png") : (user.foto || "./Logo-Toryx.png");
       btnConta.innerHTML = `${user.cargo} • ${user.nome.split(" ")[0]}`;
       const painel = document.getElementById("painel-empresa-ativo");
