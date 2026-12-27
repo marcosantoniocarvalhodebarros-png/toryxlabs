@@ -56,7 +56,7 @@
       e.preventDefault();
       const reg = {
         id: "cv_" + Date.now(),
-        foto: fotoColabAtual || "./Logo-Toryx.png",
+        foto: fotoColabAtual || "./logo-toryx.png",
         nome: document.getElementById("c-nome").value.trim(),
         email: document.getElementById("c-email").value.toLowerCase().trim(),
         area: document.getElementById("c-cargo").value,
@@ -75,7 +75,7 @@
       }
       form.reset();
       const prev = document.getElementById("preview-foto-colab");
-      if (prev) prev.src = "./Logo-Toryx.png";
+      if (prev) prev.src = "./logo-toryx.png";
       fotoColabAtual = "";
     };
   }
@@ -92,11 +92,11 @@
   };
   window.abrirPainelEmpresa = function(user) {
     const isCeo = (user.nivel === "CEO");
-    const fotoPerfil = isCeo ? (localStorage.getItem("toryx_foto_ceo") || "./Logo-Toryx.png") : (user.foto || "./Logo-Toryx.png");
+    const fotoPerfil = isCeo ? (localStorage.getItem("toryx_foto_ceo") || "./logo-toryx.png") : (user.foto || "./logo-toryx.png");
     const lblCeo = document.getElementById("label-foto-ceo-secreto");
     if (lblCeo) lblCeo.style.display = isCeo ? "inline-block" : "none";
     const imgTopoCeo = document.getElementById("ceo-foto-img");
-    if (imgTopoCeo) imgTopoCeo.src = isCeo ? fotoPerfil : "./Logo-Toryx.png";
+    if (imgTopoCeo) imgTopoCeo.src = isCeo ? fotoPerfil : "./logo-toryx.png";
 
     const btnConta = document.getElementById("btn-conta-empresa");
     if (btnConta) btnConta.textContent = user.cargo + " • " + user.nome.split(" ")[0];
@@ -109,7 +109,7 @@
     const crachaHtml =
       '<div class="cracha-real ' + (isCeo ? 'ceo-badge' : '') + '">' +
         '<div class="cracha-fenda"></div>' +
-        '<div class="cracha-topo-marca"><img src="./Logo-Toryx.png" alt="Logo"><span>TORYX LABS</span></div>' +
+        '<div class="cracha-topo-marca"><img src="./logo-toryx.png" alt="Logo"><span>TORYX LABS</span></div>' +
         '<img class="cracha-foto" src="' + fotoPerfil + '" alt="Foto">' +
         '<div class="cracha-nome">' + user.nome + '</div>' +
         '<div class="cracha-funcao">' + user.cargo + '</div>' +
@@ -133,7 +133,7 @@
         (lista.length === 0 ? "<p style='color:#64748b;font-size:13px;'>Nenhum currículo enviado ainda.</p>" :
           lista.map(function(i) {
             return '<div style="display:flex;gap:12px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;font-size:13px;background:#f8fafc;">' +
-              '<img src="' + (i.foto || './Logo-Toryx.png') + '" style="width:46px;height:46px;border-radius:50%;object-fit:cover;">' +
+              '<img src="' + (i.foto || './logo-toryx.png') + '" style="width:46px;height:46px;border-radius:50%;object-fit:cover;">' +
               '<div style="flex:1;"><b>' + i.nome + '</b> (' + i.area + ') — <b>' + (i.status || 'PENDENTE') + '</b><br>' + i.contato + ' | ' + i.email + '<br>' +
                 '<button onclick="mudarStatusCurriculo(\'' + i.id + '\',\'APROVADO\')" style="margin-top:6px;background:#16a34a;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">✅ Aceitar</button> ' +
                 '<button onclick="mudarStatusCurriculo(\'' + i.id + '\',\'RECUSADO\')" style="margin-top:6px;background:#e2e8f0;border:none;padding:5px 10px;border-radius:8px;font-size:12px;cursor:pointer;">✕ Recusar</button>' +
