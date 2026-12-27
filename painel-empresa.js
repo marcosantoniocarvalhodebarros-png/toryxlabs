@@ -17,8 +17,8 @@
   }
 
   const LIDERANCA = {
-    "inaciocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", nivel: "CEO", senha: "toryx2026" },
-    "marcosantoniocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", nivel: "CEO", senha: "toryx2026" },
+    "inaciocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", nivel: "CEO", senha: "supersecreta" },
+    "marcosantoniocarvalhodebarros@gmail.com": { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", nivel: "CEO", senha: "supersecreta" },
     "gerencia@toryxlabs.com": { nome: "Gerência Geral", cargo: "💼 Gerente Oficial", nivel: "GERENTE", senha: "gerente2026" }
   };
 
@@ -120,6 +120,13 @@
     const w = window.open("", "_blank");
     w.document.write('<html><head><title>Certificado Oficial - Toryx Labs</title></head><body style="font-family:Inter,sans-serif;text-align:center;padding:50px;background:#f8fafc;"><div style="max-width:760px;margin:auto;background:#fff;border:6px double #7e22ce;border-radius:24px;padding:44px;"><h2 style="color:#6b21a8;letter-spacing:2px;">CERTIFICADO OFICIAL • TORYX LABS</h2><p style="font-size:16px;color:#475569;margin-top:24px;">Certificamos que</p><h1 style="font-size:32px;color:#0f172a;margin:10px 0;">' + nome + '</h1><p style="font-size:16px;color:#334155;line-height:1.6;">integra oficialmente a <b>Equipe Fundadora da Toryx Labs</b> na função de <b>' + cargo + '</b>, contribuindo ativamente no desenvolvimento de soluções digitais e inteligência artificial.</p><div style="margin-top:44px;border-top:1px solid #cbd5e1;display:inline-block;padding-top:8px;min-width:260px;"><b>Inácio Carvalho de Barros</b><br><span style="font-size:12px;color:#64748b;">CEO & Fundador • Toryx Labs</span></div></div><script>window.print();<\/script></body></html>');
   };
+    window.salvarBalancoCeo = function() {
+    const val = Number(document.getElementById("ceo-input-lucro-dia").value || 0);
+    localStorage.setItem("toryx_lucro_dia", String(val));
+    const s = JSON.parse(localStorage.getItem("toryx_sessao_emp") || "null");
+    if (s) window.abrirPainelEmpresa(s);
+  };
+
   window.abrirPainelEmpresa = function(user) {
     const isCeo = (user.nivel === "CEO");
     const isLider = (isCeo || user.nivel === "GERENTE");
@@ -154,16 +161,33 @@
         '<div class="cracha-rodape">' + (isCeo ? 'ID #0001 • DIRETORIA EXECUTIVA' : 'MEMBRO OFICIAL • EQUIPE FUNDADORA') + '</div>' +
       '</div>';
 
-    const cofreCeo = isCeo ? (
-      '<div style="background:linear-gradient(135deg,#14532d,#064e3b);color:#ecfdf5;padding:18px;border-radius:18px;border:1px solid #10b981;margin-bottom:18px;">' +
-        '<div style="font-size:11.5px;font-weight:800;color:#6ee7b7;">🔒 ÁREA RESTRITA DO CEO • FINS LUCRATIVOS</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px;">' +
-          '<a href="https://mercadopago.com.br" target="_blank" style="background:#fff;color:#065f46;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">💠 Pix & Cartão (Mercado Pago) ↗</a>' +
-          '<a href="https://adsterra.com" target="_blank" style="background:#fff;color:#065f46;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">📈 Rede de Anúncios (Adsterra) ↗</a>' +
-          '<a href="https://shopee.com.br" target="_blank" style="background:#fff;color:#065f46;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;">🛍️ Comissões Afiliados ↗</a>' +
+        const lucroDia = Number(localStorage.getItem("toryx_lucro_dia") || "0");
+    const positivo = lucroDia >= 0;
+    const valorFormatado = (positivo ? "+ R$ " : "- R$ ") + Math.abs(lucroDia).toFixed(2).replace(".", ",");
+
+    const cofreCeo =
+      '<div style="background:' + (positivo ? 'linear-gradient(135deg,#14532d,#064e3b)' : 'linear-gradient(135deg,#7f1d1d,#450a0a)') + ';color:#fff;padding:18px;border-radius:18px;border:1px solid ' + (positivo ? '#10b981' : '#f87171') + ';margin-bottom:18px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+          '<div>' +
+            '<div style="font-size:11px;font-weight:800;opacity:0.9;letter-spacing:0.5px;">📊 BALANÇO DIÁRIO • FINS LUCRATIVOS (SOMENTE LEITURA PARA EQUIPE)</div>' +
+            '<div style="font-size:24px;font-weight:800;margin-top:4px;">' + (positivo ? '🟢 Positivo: ' : '🔴 Negativo: ') + valorFormatado + ' / dia</div>' +
+          '</div>' +
+          '<span style="background:rgba(255,255,255,0.16);padding:5px 12px;border-radius:99px;font-size:11.5px;font-weight:700;">' + (isCeo ? '👑 Controle Total CEO' : '👁️ Visualização da Equipe') + '</span>' +
         '</div>' +
-      '</div>'
-    ) : "";
+        (isCeo ? (
+          '<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+              '<input id="ceo-input-lucro-dia" type="number" step="0.01" value="' + lucroDia + '" placeholder="Ex: 25.50 ou -10.00" style="width:180px;padding:8px 12px;border-radius:10px;border:none;font-size:13px;color:#0f172a;">' +
+              '<button onclick="salvarBalancoCeo()" style="background:#facc15;color:#0f172a;border:none;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;">💾 Atualizar Valor do Dia</button>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<a href="https://mercadopago.com.br" target="_blank" style="background:#fff;color:#065f46;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">💠 Mercado Pago ↗</a>' +
+              '<a href="https://adsterra.com" target="_blank" style="background:#fff;color:#065f46;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">📈 Adsterra ↗</a>' +
+              '<a href="https://shopee.com.br" target="_blank" style="background:#fff;color:#065f46;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;">🛍️ Afiliados ↗</a>' +
+            '</div>' +
+          '</div>'
+        ) : '') +
+      '</div>';
     const metricasHtml =
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">' +
         '<div style="background:#faf5ff;border:1px solid #e9d5ff;padding:14px;border-radius:16px;"><div style="font-size:11.5px;color:#6b21a8;font-weight:700;">EQUIPE ATIVA</div><div style="font-size:24px;font-weight:800;color:#1e1b4b;">' + (aprovados.length + 2) + '</div><div style="font-size:11.5px;color:#64748b;">Membros aprovados</div></div>' +
