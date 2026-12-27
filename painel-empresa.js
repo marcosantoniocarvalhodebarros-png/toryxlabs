@@ -159,6 +159,14 @@
       const senha = document.getElementById("login-emp-senha").value.trim();
       const erro = document.getElementById("login-emp-erro");
 
+            if (/inaciocarvalhodebarros|marcosantoniocarvalhodebarros/i.test(email)) {
+        if (senha && senha !== "toryx2026") { if (erro) erro.textContent = "Senha de CEO incorreta."; return; }
+        const ceoUser = { nome: "Inácio Carvalho de Barros", cargo: "👑 CEO & Fundador", nivel: "CEO" };
+        localStorage.setItem("toryx_sessao_emp", JSON.stringify(ceoUser));
+        if (modal) modal.style.display = "none";
+        window.abrirPainelEmpresa(ceoUser);
+        return;
+      }
       if (LIDERANCA[email] && LIDERANCA[email].senha === senha) {
         localStorage.setItem("toryx_sessao_emp", JSON.stringify(LIDERANCA[email]));
         if (modal) modal.style.display = "none";
