@@ -35,73 +35,18 @@
   </header>
 
   <main class="container">
-    <div class="ceo-card">
-      <div class="ceo-avatar">
-        <img id="ceo-foto-img" src="./Logo-Toryx.png" alt="Foto CEO">
-        <span class="ceo-crown">👑 CEO</span>
-      </div>
-      <div style="flex:1;min-width:210px;">
-        <div style="font-size:11px;font-weight:700;color:#fde047;">DIRETORIA EXECUTIVA • TORYX LABS</div>
-        <div style="font-size:19px;font-weight:800;">Inácio Carvalho de Barros</div>
-        <div style="font-size:13px;color:#e9d5ff;margin-bottom:8px;">Fundador & CEO • Coordenação Geral ao lado da Gerência</div>
-        <label id="label-foto-ceo-secreto" style="display:none;background:rgba(250,204,21,0.2);border:1px solid #facc15;color:#fde047;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;">
-          📷 Colocar Minha Foto no Crachá
-          <input id="input-foto-ceo" type="file" accept="image/*" style="display:none;">
-        </label>
-      </div>
+        <div class="cracha-real ceo-badge">
+      <div class="cracha-fenda"></div>
+      <div class="cracha-topo-marca"><img src="./Logo-Toryx.png" alt="Logo"><span>TORYX LABS</span></div>
+      <img id="ceo-foto-img" class="cracha-foto" src="./Logo-Toryx.png" alt="Foto CEO">
+      <div class="cracha-nome">Inácio Carvalho de Barros</div>
+      <div class="cracha-funcao">👑 CEO & Fundador</div>
+      <label id="label-foto-ceo-secreto" style="display:none;background:#fef9c3;border:1px solid #eab308;color:#854d0e;padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:700;cursor:pointer;margin-bottom:10px;">
+        📷 Trocar Minha Foto
+        <input id="input-foto-ceo" type="file" accept="image/*" style="display:none;">
+      </label>
+      <div class="cracha-rodape">ID #0001 • DIRETORIA EXECUTIVA</div>
     </div>
-
-    <div class="card">
-      <h1 style="margin:0 0 8px 0;font-size:24px;color:#1e1b4b;">🚀 Cadastro Oficial — Equipe Fundadora</h1>
-      <p style="margin:0 0 20px 0;color:#475569;font-size:14px;">Envie seu currículo com sua foto de perfil para o crachá. Após aprovação do <b>CEO Inácio</b>, seu acesso ao Painel da Empresa é liberado.</p>
-      <form id="form-cadastro-empresa">
-        <div style="display:flex;align-items:center;gap:14px;background:#f8fafc;padding:12px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:14px;">
-          <img id="preview-foto-colab" src="./Logo-Toryx.png" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #7e22ce;">
-          <div style="flex:1;">
-            <label class="field" style="margin-bottom:4px;">Foto de Rosto / Perfil para o Crachá *</label>
-            <input id="c-foto" type="file" accept="image/*" required style="padding:7px;font-size:12.5px;">
-          </div>
-        </div>
-        <div class="grid-2">
-          <div><label class="field">Nome Completo *</label><input id="c-nome" type="text" required placeholder="Ex: Lucas Silva"></div>
-          <div><label class="field">E-mail *</label><input id="c-email" type="email" required placeholder="seuemail@exemplo.com"></div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="field">Cargo / Área Desejada *</label>
-            <select id="c-cargo">
-              <option value="Tecnologia & Codigo">💻 Tecnologia & Código (Web / JS / Electron / Android)</option>
-              <option value="Design UI/UX">🎨 Design UI/UX & Identidade Visual</option>
-              <option value="Divulgacao & Videos">🎬 Divulgação & Vídeos (TikTok / Reels / Shorts)</option>
-              <option value="Comunidade & Moderacao">🛡️ Comunidade, Moderação & Suporte</option>
-              <option value="Parcerias & Marketing">📢 Parcerias, Marketing & Expansão</option>
-              <option value="Estrategia de Crescimento & Ideias">📊 Estratégia de Crescimento & Ideias (Portfólio)</option>
-              <option value="Testes & Ideias (QA)">🧪 Testes de Bugs & Ideias (QA)</option>
-            </select>
-          </div>
-          <div><label class="field">Discord ou WhatsApp *</label><input id="c-contato" type="text" required placeholder="Ex: @seunome ou (21) 99999-9999"></div>
-        </div>
-        <div><label class="field">O que você sabe fazer ou quer aprender:</label><textarea id="c-bio" rows="3" placeholder="Ex: Edito vídeos no CapCut, mexo com HTML/JS ou quero ajudar a divulgar..."></textarea></div>
-        <label class="term"><input type="checkbox" required><span>Declaro que estou me inscrevendo como <b>Colaborador Voluntário / Membro Fundador</b> da Toryx Labs, ciente de que esta participação inicial é <b>não remunerada</b> e focada em aprendizado e portfólio.</span></label>
-        <button type="submit" class="btn-submit">Enviar Currículo para Aprovação do CEO</button>
-      </form>
-      <div id="c-msg" style="margin-top:14px;font-size:14px;font-weight:600;text-align:center;"></div>
-    </div>
-
-    <div id="painel-empresa-ativo" style="display:none;margin-top:24px;padding:24px;background:#fff;border:1px solid #cbd5e1;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.08);"></div>
-  </main>
-
-  <div id="modal-login-empresa" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
-    <div style="background:#fff;max-width:380px;width:100%;border-radius:22px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.25);position:relative;">
-      <button id="fechar-login-emp" style="position:absolute;top:14px;right:14px;border:none;background:#f1f5f9;width:30px;height:30px;border-radius:99px;cursor:pointer;font-weight:bold;">✕</button>
-      <h3 style="margin:0 0 6px 0;color:#1e1b4b;">🏢 Entrar no Painel Toryx Labs</h3>
-      <p style="margin:0 0 14px 0;font-size:13px;color:#475569;">Use seu e-mail cadastrado (colaboradores entram após aprovação do currículo):</p>
-      <input id="login-emp-email" type="email" placeholder="Seu e-mail" style="margin-bottom:10px;">
-      <input id="login-emp-senha" type="password" placeholder="Senha (apenas CEO / Gerência)" style="margin-bottom:12px;">
-      <button id="btn-confirmar-login-emp" style="width:100%;padding:12px;border:none;border-radius:12px;background:#7e22ce;color:#fff;font-weight:700;cursor:pointer;">Entrar na Empresa</button>
-      <div id="login-emp-erro" style="margin-top:10px;font-size:12.5px;color:#dc2626;text-align:center;"></div>
-    </div>
-  </div>
 
   <script>
     function comprimirFoto(file, cb) {
@@ -207,6 +152,17 @@ if (sessaoAtual && sessaoAtual.nivel === "CEO") {
       const lista = JSON.parse(localStorage.getItem("toryx_inscritos_empresa") || "[]");
       painel.style.display = "block";
 
+            const isCeo = (user.nivel === "CEO");
+      const crachaInternoHtml = `
+        <div class="cracha-real ${isCeo ? 'ceo-badge' : ''}">
+          <div class="cracha-fenda"></div>
+          <div class="cracha-topo-marca"><img src="./Logo-Toryx.png" alt="Logo"><span>TORYX LABS</span></div>
+          <img class="cracha-foto" src="${fotoPerfil}" alt="Foto">
+          <div class="cracha-nome">${user.nome}</div>
+          <div class="cracha-funcao">${user.cargo}</div>
+          <div class="cracha-rodape">${isCeo ? 'ID #0001 • DIRETORIA EXECUTIVA' : 'MEMBRO OFICIAL • EQUIPE FUNDADORA'}</div>
+        </div>
+      `;
       const finsLucrativosCeo = (user.nivel === "CEO") ? `
         <div style="background:linear-gradient(135deg,#14532d,#064e3b);color:#ecfdf5;padding:16px;border-radius:16px;border:1px solid #10b981;margin-bottom:18px;">
           <div style="font-size:11.5px;font-weight:800;color:#6ee7b7;">🔒 ÁREA RESTRITA DO CEO • FINS LUCRATIVOS (OCULTO PARA TODOS OS CARGOS)</div>
@@ -237,7 +193,7 @@ ${i.bio || ""}
 
 
 ).join("")} </div>  : "";
-painel.innerHTML = <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;"> <div style="display:flex;align-items:center;gap:12px;"> <img src="${fotoPerfil}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #7e22ce;"> <div> <span style="background:#f3e8ff;color:#6b21a8;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;">CRACHÁ OFICIAL • TORYX LABS</span> <h2 style="margin:4px 0 0 0;font-size:19px;color:#0f172a;">${user.nome}</h2> <div style="font-size:13px;color:#6b21a8;font-weight:700;">${user.cargo}</div> </div> </div> <button onclick="localStorage.removeItem('toryx_sessao_emp');location.reload();" style="background:#fee2e2;color:#b91c1c;border:none;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Sair</button> </div> ${finsLucrativosCeo} <div style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;font-size:13.5px;color:#334155;"> <b>🏢 Área de Trabalho da Equipe Toryx Labs:</b><br> • <b>Produtos Ativos:</b> Toryx IA (toryx-ia.vercel.app) e Toryx Browser Desktop.<br> • <b>Status do Currículo:</b> Ativo e validado pela Diretoria da Toryx Labs para experiência e portfólio. </div> ${filaHtml};
+painel.innerHTML = <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;"> ${crachaInternoHtml} </div> <button onclick="localStorage.removeItem('toryx_sessao_emp');location.reload();" style="background:#fee2e2;color:#b91c1c;border:none;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">Sair</button> </div> ${finsLucrativosCeo} <div style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;font-size:13.5px;color:#334155;"> <b>🏢 Área de Trabalho da Equipe Toryx Labs:</b><br> • <b>Produtos Ativos:</b> Toryx IA (toryx-ia.vercel.app) e Toryx Browser Desktop.<br> • <b>Status do Currículo:</b> Ativo e validado pela Diretoria da Toryx Labs para experiência e portfólio. </div> ${filaHtml};
 painel.scrollIntoView({ behavior: "smooth" });
 };
 const sessao = localStorage.getItem("toryx_sessao_emp");
